@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: baku-surge
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: GOOGLE_CLIENT_ID
+        value: "733720371498-b285jarauatgc1snqmfejlbnkfrgetoj.apps.googleusercontent.com"
+      - key: NODE_VERSION
+        value: "22"
